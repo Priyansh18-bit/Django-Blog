@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero">
+    <h1>Latest <span class="gradient-text">Posts</span></h1>
+    <p>Thoughts, notes and ideas from our community.</p>
+  </section>
+
+  {% for post in object_list %}
+    <article class="post-card">
+      <div class="meta">
+        <span class="avatar">{{ post.author.username|first|upper }}</span>
+        <span>{{ post.author.username }}</span>
+        <span>·</span>
+        <span>{{ post.created_at|date:"M d, Y" }}</span>
+      </div>
+      <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.content|truncatewords:30 }}</p>
+      <a class="read-more" href="{{ post.get_absolute_url }}">Read more →</a>
+    </article>
+  {% empty %}
+    <div class="empty-state">
+      <h4>No posts yet</h4>
+      <p>Be the first to write something.</p>
+    </div>
+  {% endfor %}
+
+  {% if is_paginated %}
+    <nav class="pager">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-sm btn-ghost" href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+      {% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="btn btn-sm btn-ghost" href="?page={{ page_obj.next_page_number }}">Next →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}
