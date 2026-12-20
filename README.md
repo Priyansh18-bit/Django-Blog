@@ -34,7 +34,7 @@ python manage.py test
 ```
 
 ## Screenshots
-![Home page](screenshots/Home_page.png)
+![Home page](screenshots/Home_Page.png)
 ![Signup page](screenshots/Signup_Page.png)
 ![Post Details](screenshots/Post_Details.png)
 ![Pagination](screenshots/Pagination.png)
